@@ -9,7 +9,7 @@ Implementation branch: `fix/production-readiness-audit`
 - The project has no recorded migrations.
 - The application contract is currently defined in `src/types/database.ts`.
 - The application expects the tables, views, and RPC functions listed below.
-- No production database changes have been made.
+- The storefront catalogue schema and RLS migrations have now been applied to the connected Supabase project.
 
 ## Application tables
 
@@ -66,13 +66,12 @@ Implement transactional, server-verified RPCs used by the app:
 
 ## Implementation / verification sequence
 
-1. Generate the migration using the Supabase CLI in the repository's local workspace.
-2. Review SQL against the service call signatures and TypeScript row types.
-3. Apply only to a disposable/local database first; verify all views, RPCs, RLS cases, and Storage policies.
-4. Run security/performance/health advisors.
-5. Commit the reviewed migration to this branch.
-6. Do not apply to the connected production Supabase project or deploy the site without separate explicit approval.
+1. The storefront-specific migrations are committed in `supabase/migrations/` and applied to the connected Supabase project.
+2. The public catalogue views and category list are created; product inventory is intentionally empty until real stock is supplied.
+3. Security and health advisors report no lints for the applied catalogue setup.
+4. Remaining application tables, order RPCs, private prescription storage, settings views, and chat views still require implementation and verification.
+5. Do not treat this partial catalogue schema as authorization to accept live orders or prescriptions.
 
-## Current blocker
+## Scope note
 
-The Supabase CLI is not installed in the available workspace, and fetching it with `npx` timed out. The migration file has therefore **not** been fabricated with a hand-written timestamp. The schema implementation is intentionally paused before creating a migration until the CLI-generated migration path is available.
+This is a staged storefront/catalogue migration, not the complete pharmacy backend. Real product inventory and verified store/payment details must be entered by the store owner before taking orders. The full orders, prescriptions, Storage, and admin workflows remain to be implemented.
