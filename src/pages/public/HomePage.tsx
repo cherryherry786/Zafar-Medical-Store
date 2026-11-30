@@ -193,11 +193,19 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {products.map((prod) => (
-              <ProductCard key={prod.id} product={prod} />
-            ))}
-          </div>
+          products.length > 0 ? (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {products.map((prod) => (
+                <ProductCard key={prod.id} product={prod} />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white border border-[#D8E5DE] rounded-[12px] p-6 text-center">
+              <p className="text-sm text-[#5E7068]">
+                Products are being added to our catalogue. Please check back soon.
+              </p>
+            </div>
+          )
         )}
       </section>
 
