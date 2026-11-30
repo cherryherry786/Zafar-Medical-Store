@@ -1,0 +1,168 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../../contexts/AuthContext";
+import { useSettings } from "../../contexts/SettingsContext";
+import { applyDocumentLanguage } from "../../i18n";
+import { adminService } from "../../services/adminService";
+import { Logo } from "../ui/Logo";
+
+const MENU_ITEMS = [
+  { to: "/admin", label: "Dashboard", icon: "dashboard", end: true },
+  { to: "/admin/products", label: "Products", icon: "medication" },
+  { to: "/admin/categories", label: "Categories", icon: "category" },
+  { to: "/admin/orders", label: "Orders", icon: "receipt_long" },
+  { to: "/admin/prescriptions", label: "Prescriptions", icon: "clinical_notes" },
+  { to: "/admin/customers", label: "Customers", icon: "group" },
+  { to: "/admin/settings", label: "Settings", icon: "settings" },
+];
+
+export function AdminLayout({ title = "Admin Panel" }: { title?: string }) {
+  const { signOut } = useAuth();
+  const { settings } = useSettings();
+  const navigate = useNavigate();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [pendingOrders, setPendingOrders] = useState(0);
+
+  useEffect(() => {
+    applyDocumentLanguage("en", true);
+    adminService
+      .getDashboardStats()
+      .then((res) => setPendingOrders(res.stats.pending_orders))
+      .catch(() => {});
+  }, []);
+
+  const handleLogout = async () => {
+    await signOut();
+    navigate("/admin/login");
+  };
+
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium transition-colors ${
+      isActive
+        ? "bg-[#12805C] text-white"
+        : "text-white/85 hover:bg-white/10 hover:text-white"
+    }`;
+
+  const sidebarContent = (
+    <div className="flex flex-col h-full bg-[#0B5D43] text-white p-4">
+      <div className="pb-5 mb-4 border-b border-white/15">
+        <Logo to="/admin" lightText subtitle="Admin" />
+      </div>
+
+      <nav className="flex-1 flex flex-col gap-1">
+        {MENU_ITEMS.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            onClick={() => setDrawerOpen(false)}
+            className={navLinkClass}
+          >
+            <span className="material-symbols-outlined text-[20px]">
+              {item.icon}
+            </span>
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+      </nav>
+
+      <div className="pt-4 border-t border-white/15 flex flex-col gap-2">
+        <Link
+          to="/"
+          className="flex items-center gap-3 px-3.5 py-2 rounded-[10px] text-xs text-white/80 hover:bg-white/10"
+        >
+          <span className="material-symbols-outlined text-[18px]">
+            open_in_new
+          </span>
+          <span>View storefront</span>
+        </Link>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-white/90 hover:bg-white/10 w-full text-start"
+        >
+          <span className="material-symbols-outlined text-[20px]">logout</span>
+          <span>Log out</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen flex bg-[#F6F9F7]">
+      {/* Desktop Sidebar */}
+      <aside className="no-print hidden lg:block w-64 shrink-0">
+        <div className="fixed inset-y-0 start-0 w-64">{sidebarContent}</div>
+      </aside>
+
+      {/* Mobile Drawer */}
+      {drawerOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex bg-black/40"
+          onClick={() => setDrawerOpen(false)}
+        >
+          <div
+            className="w-64 h-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {sidebarContent}
+          </div>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="no-print h-16 bg-white border-b border-[#D8E5DE] px-4 md:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open admin menu"
+              className="lg:hidden h-10 w-10 rounded-[10px] border border-[#D8E5DE] flex items-center justify-center text-[#14261F]"
+            >
+              <span className="material-symbols-outlined text-[22px]">menu</span>
+            </button>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-[#14261F] truncate">
+                {settings.store_name}
+              </p>
+              <p className="text-xs text-[#5E7068] truncate">
+                {settings.address}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            {pendingOrders > 0 && (
+              <Link
+                to="/admin/orders?status=pending"
+                aria-label={`${pendingOrders} pending orders`}
+                className="relative h-10 px-3 rounded-[10px] border border-[#D8E5DE] flex items-center gap-1.5 text-sm font-medium text-[#14261F] hover:bg-[#E6F4EE]"
+              >
+                <span className="material-symbols-outlined text-[20px] text-[#E0A100]">
+                  notifications
+                </span>
+                <span className="tabular-nums text-xs font-bold">
+                  {pendingOrders}
+                </span>
+              </Link>
+            )}
+            <div className="flex items-center gap-2 ps-2">
+              <div className="h-9 w-9 rounded-full bg-[#12805C] text-white text-xs font-bold flex items-center justify-center">
+                A
+              </div>
+              <span className="text-sm font-semibold text-[#14261F]">
+                Admin
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 p-4 md:p-6 max-w-[1280px] w-full mx-auto">
+          <h1 className="sr-only">{title}</h1>
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zafar-medical-store",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": { "binding": "AI", "remote": true },
+  "vars": {
+    "SUPABASE_URL": "",
+    "AI_GATEWAY_ID": "zafar-medical-chat",
+    "CHAT_MODEL": "@cf/zai-org/glm-4.7-flash",
+    "CHAT_MODEL_FALLBACK": "@cf/google/gemma-4-26b-a4b-it",
+    "AI_COLLECT_LOGS": "false",
+    "PHARMACIST_WHATSAPP": ""
+  }
+}

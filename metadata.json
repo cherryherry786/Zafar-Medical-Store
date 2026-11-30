@@ -1,0 +1,6 @@
+{
+  "name": "Zafar Medical Store",
+  "description": "Online pharmacy in Pakistan offering genuine medicines, pharmacist-checked prescriptions, home delivery, WhatsApp ordering, and Zafar Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

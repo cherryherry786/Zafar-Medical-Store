@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pharmacy: #12805C;
+  --color-pharmacy-deep: #0B5D43;
+  --color-mint: #E6F4EE;
+  --color-surface: #F6F9F7;
+  --color-ink: #14261F;
+  --color-muted: #5E7068;
+  --color-border: #D8E5DE;
+  --color-alert: #D64545;
+  --color-amber: #E0A100;
+  --color-whatsapp: #25D366;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+
+  --shadow-card: 0 2px 8px rgba(20, 38, 31, 0.06);
+  --shadow-elevated: 0 8px 24px rgba(20, 38, 31, 0.12);
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color: #14261F;
+    background-color: #F6F9F7;
+  }
+
+  html[dir="rtl"] {
+    font-family: "Noto Nastaliq Urdu", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #12805C;
+    outline-offset: 2px;
+  }
+}
+
+.font-urdu {
+  font-family: "Noto Nastaliq Urdu", serif;
+  line-height: 2.05;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
