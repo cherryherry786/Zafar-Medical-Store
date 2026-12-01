@@ -29,7 +29,12 @@ async function fetchView<T>(
     const res = await fetch(`${cfg.url.replace(/\/+$/, "")}/rest/v1/${path}`, {
       headers: {
         apikey: cfg.anonKey,
-        Authorization: `Bearer ${cfg.anonKey}`,
+        // Legacy anon JWTs can be used as the PostgREST bearer token.
+        // Modern sb_publishable_* keys are API keys, not JWTs; sending one as
+        // Authorization: Bearer causes PostgREST JWT validation to fail.
+        ...(cfg.anonKey.startsWith("eyJ")
+          ? { Authorization: `Bearer ${cfg.anonKey}` }
+          : {}),
         Accept: "application/json",
       },
       signal: controller.signal,
