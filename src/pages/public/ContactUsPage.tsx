@@ -247,6 +247,39 @@ export default function ContactUsPage() {
         </div>
       </div>
 
+      {/* Google Maps Store Location */}
+      <section className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-xl font-semibold text-[#14261F]">
+            Find our store
+          </h2>
+          <p className="text-sm text-[#5E7068] mt-1">
+            Visit Zafar Medicos. Use the map below to get directions.
+          </p>
+        </div>
+        <div className="bg-white border border-[#D8E5DE] rounded-[12px] overflow-hidden shadow-[0_2px_8px_rgba(20,38,31,0.06)]">
+          <iframe
+            title="Zafar Medicos location on Google Maps"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7025.820279647024!2d70.11990367770996!3d28.301046100000008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393741410abc032d%3A0x777d38c4379d2c70!2sZafar%20Medicos!5e0!3m2!1sen!2s!4v1796114902565!5m2!1sen!2s"
+            width="100%"
+            height="420"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="w-full"
+          />
+        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Zafar+Medicos"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold text-[#12805C] hover:underline self-start"
+        >
+          Get directions on Google Maps
+        </a>
+      </section>
+
       {/* FAQ Accordion */}
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold text-[#14261F]">
