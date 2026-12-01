@@ -251,13 +251,17 @@ async function runModelWithFallback(
   env: WorkerEnv,
   messages: unknown[]
 ): Promise<{ raw: unknown; modelUsed: string }> {
-  const gatewayOpts = {
-    gateway: {
-      id: env.AI_GATEWAY_ID,
-      skipCache: true,
-      collectLog: env.AI_COLLECT_LOGS === "true",
-    },
-  };
+  // AI Gateway is optional. Workers AI works directly through the AI binding;
+  // only attach gateway options when a real Gateway ID has been configured.
+  const gatewayOpts = env.AI_GATEWAY_ID
+    ? {
+        gateway: {
+          id: env.AI_GATEWAY_ID,
+          skipCache: true,
+          collectLog: env.AI_COLLECT_LOGS === "true",
+        },
+      }
+    : undefined;
 
   try {
     const raw = await env.AI.run(
