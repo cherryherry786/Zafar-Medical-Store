@@ -61,7 +61,7 @@ export const settingsService = {
         jazzcash_enabled: asBoolean("jazzcash_enabled", DEFAULT_STORE_SETTINGS.jazzcash_enabled),
         easypaisa_enabled: asBoolean("easypaisa_enabled", DEFAULT_STORE_SETTINGS.easypaisa_enabled),
         bank_transfer_enabled: asBoolean("bank_transfer_enabled", DEFAULT_STORE_SETTINGS.bank_transfer_enabled),
-        jazzcash_number: values.jazzcash_number ?? DEFAULT_STORE_SETTINGS.jazzcash_number,
+        jazzcash_number: values.jazzcash_number ?? values.phone ?? DEFAULT_STORE_SETTINGS.jazzcash_number,
         easypaisa_number: values.easypaisa_number ?? DEFAULT_STORE_SETTINGS.easypaisa_number,
         bank_name: values.bank_name ?? DEFAULT_STORE_SETTINGS.bank_name,
         bank_account_title: values.bank_account_title ?? DEFAULT_STORE_SETTINGS.bank_account_title,
