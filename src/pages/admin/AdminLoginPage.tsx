@@ -90,7 +90,7 @@ export default function AdminLoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-12 w-full rounded-[10px] border border-[#D8E5DE] bg-white ps-3.5 pe-12 text-sm text-[#14261F] focus:border-[#12805C] focus:outline-none focus:ring-2 focus:ring-[#12805C]/20"
+                className="h-11 w-full rounded-[10px] border border-[#D8E5DE] bg-white ps-3.5 pe-11 text-sm text-[#14261F] focus:border-[#12805C] focus:outline-none focus:ring-2 focus:ring-[#12805C]/20"
                 required
               />
               <button
@@ -101,9 +101,19 @@ export default function AdminLoginPage() {
                 title={showPassword ? "Hide password" : "Show password"}
                 className="absolute end-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[8px] text-[#5E7068] transition-colors hover:bg-[#E6F4EE] hover:text-[#12805C] focus:outline-none focus:ring-2 focus:ring-[#12805C]/30"
               >
-                <span className="material-symbols-outlined text-[21px]" aria-hidden="true">
-                  {showPassword ? "visibility_off" : "visibility"}
-                </span>
+                {showPassword ? (
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                    <path d="M3 3l18 18" />
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5.2 0 8.8 4.6 9.8 6.2a1.5 1.5 0 0 1 0 1.6 17 17 0 0 1-3.1 3.6" />
+                    <path d="M6.2 6.2a17.6 17.6 0 0 0-4 5 1.5 1.5 0 0 0 0 1.6C3.2 14.4 6.8 19 12 19a10 10 0 0 0 3.1-.5" />
+                  </svg>
+                ) : (
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                    <path d="M2.2 12s3.6-7 9.8-7 9.8 7 9.8 7-3.6 7-9.8 7-9.8-7-9.8-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
               </button>
             </div>
           </div>
