@@ -4,6 +4,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useSettings } from "../../contexts/SettingsContext";
 import { applyDocumentLanguage } from "../../i18n";
 import { adminService } from "../../services/adminService";
+import { BackButton } from "../ui/BackButton";
 import { Logo } from "../ui/Logo";
 
 const MENU_ITEMS = [
@@ -90,12 +91,10 @@ export function AdminLayout({ title = "Admin Panel" }: { title?: string }) {
 
   return (
     <div className="min-h-screen flex bg-[#F6F9F7]">
-      {/* Desktop Sidebar */}
       <aside className="no-print hidden lg:block w-64 shrink-0">
         <div className="fixed inset-y-0 start-0 w-64">{sidebarContent}</div>
       </aside>
 
-      {/* Mobile Drawer */}
       {drawerOpen && (
         <div
           className="lg:hidden fixed inset-0 z-50 flex bg-black/40"
@@ -110,10 +109,10 @@ export function AdminLayout({ title = "Admin Panel" }: { title?: string }) {
         </div>
       )}
 
-      {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="no-print h-16 bg-white border-b border-[#D8E5DE] px-4 md:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="no-print min-h-16 bg-white border-b border-[#D8E5DE] px-4 md:px-6 py-2 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="flex items-center gap-3 min-w-0">
+            <BackButton fallbackPath="/admin" />
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
