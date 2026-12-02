@@ -162,16 +162,16 @@ export function Header() {
                   ? profile?.role === "admin"
                     ? "/admin"
                     : "/account/profile"
-                  : "/login"
+                  : "/signup"
               }
-              aria-label={user ? t("nav.account") : "Log in"}
+              aria-label={user ? t("nav.account") : "Create customer account"}
               className="hidden md:inline-flex items-center justify-center h-10 px-3 rounded-[10px] border border-[#D8E5DE] bg-white hover:bg-[#E6F4EE] text-sm font-medium text-[#14261F] gap-1.5 shrink-0"
             >
               <span className="material-symbols-outlined text-[20px] text-[#12805C]">
                 person
               </span>
               <span className="hidden xl:inline max-w-[100px] truncate">
-                {user ? profile?.full_name || t("nav.account") : "Log in"}
+                {user ? profile?.full_name || t("nav.account") : "Sign up"}
               </span>
             </Link>
           </div>
