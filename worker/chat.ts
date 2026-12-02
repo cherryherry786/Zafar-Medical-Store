@@ -263,32 +263,42 @@ async function runModelWithFallback(
       }
     : undefined;
 
-  try {
-    const raw = await env.AI.run(
-      env.CHAT_MODEL,
-      {
-        messages,
-        tools: TOOLS,
-        max_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.4,
-        chat_template_kwargs: { enable_thinking: false },
-      },
-      gatewayOpts
-    );
-    return { raw, modelUsed: env.CHAT_MODEL };
-  } catch {
-    const raw = await env.AI.run(
-      env.CHAT_MODEL_FALLBACK,
-      {
-        messages,
-        tools: TOOLS,
-        max_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.4,
-      },
-      gatewayOpts
-    );
-    return { raw, modelUsed: env.CHAT_MODEL_FALLBACK };
+  const models = [env.CHAT_MODEL, env.CHAT_MODEL_FALLBACK].filter(
+    (model, index, all) => Boolean(model) && all.indexOf(model) === index
+  );
+  let lastError: unknown;
+
+  // Some Workers AI models accept chat messages but do not support tool calling.
+  // Try the normal tool-enabled request first, then retry without tools so the
+  // customer can still receive a normal answer if function calling is rejected.
+  for (const model of models) {
+    for (const enableTools of [true, false]) {
+      try {
+        const input: Record<string, unknown> = {
+          messages,
+          max_tokens: MAX_OUTPUT_TOKENS,
+          temperature: 0.4,
+        };
+        if (enableTools) input.tools = TOOLS;
+        if (model === env.CHAT_MODEL) {
+          input.chat_template_kwargs = { enable_thinking: false };
+        }
+        const raw = await env.AI.run(model, input, gatewayOpts);
+        return { raw, modelUsed: model };
+      } catch (error) {
+        lastError = error;
+        console.error("Workers AI request failed", {
+          model,
+          toolsEnabled: enableTools,
+          error: error instanceof Error ? error.message : String(error),
+        });
+      }
+    }
   }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("All configured Workers AI models failed.");
 }
 
 async function executeTool(
