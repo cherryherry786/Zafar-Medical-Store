@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 import { applyDocumentLanguage } from "../../i18n";
 import { ChatLauncher } from "../chat/ChatLauncher";
+import { BackButton } from "../ui/BackButton";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { MobileTabBar } from "./MobileTabBar";
@@ -24,6 +25,9 @@ export function CustomerLayout() {
     <div className="min-h-screen flex flex-col bg-[#F6F9F7]">
       <Header />
       <main className="flex-1">
+        <div className="max-w-[1280px] mx-auto px-4 md:px-6 pt-4">
+          <BackButton fallbackPath="/" />
+        </div>
         <Outlet />
       </main>
       <Footer />
