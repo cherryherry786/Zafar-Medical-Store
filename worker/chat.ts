@@ -280,9 +280,10 @@ async function runModelWithFallback(
           temperature: 0.4,
         };
         if (enableTools) input.tools = TOOLS;
-        if (model === env.CHAT_MODEL) {
-          input.chat_template_kwargs = { enable_thinking: false };
-        }
+        // Disable hidden reasoning on every configured model. Otherwise a
+        // fallback model may spend its output budget on reasoning and return
+        // an empty message.content, which the chat UI cannot display.
+        input.chat_template_kwargs = { enable_thinking: false };
         const raw = await env.AI.run(model, input, gatewayOpts);
         return { raw, modelUsed: model };
       } catch (error) {
@@ -531,7 +532,14 @@ export async function handleChatRequest(
   }
 
   if (!reply) {
-    return errorResponse("EMPTY_REPLY", "Assistant returned no text.", 502);
+    // Never leave the customer with a silent/empty chatbot response.
+    reply =
+      lang === "ur"
+        ? "معذرت، میں ابھی جواب تیار نہیں کر پا رہا۔ براہِ کرم اپنا سوال دوبارہ بھیجیں یا ہمارے فارماسسٹ سے رابطہ کریں۔"
+        : lang === "roman-ur"
+          ? "Maazrat, main abhi jawab tayar nahi kar pa raha. Barah-e-karam apna sawal dobara bhejein ya hamare pharmacist se rabta karein."
+          : "Sorry, I’m having trouble preparing a reply right now. Please try again or contact our pharmacist.";
+    handoffRequired = true;
   }
 
   const replyPrices = extractPricesFromText(reply);
