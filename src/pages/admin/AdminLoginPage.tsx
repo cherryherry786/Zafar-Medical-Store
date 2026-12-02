@@ -13,6 +13,7 @@ export default function AdminLoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -75,13 +76,37 @@ export default function AdminLoginPage() {
             placeholder="admin@example.com"
             required
           />
-          <Input
-            label="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="admin-login-password"
+              className="text-sm font-medium text-[#14261F]"
+            >
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="admin-login-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-12 w-full rounded-[10px] border border-[#D8E5DE] bg-white ps-3.5 pe-12 text-sm text-[#14261F] focus:border-[#12805C] focus:outline-none focus:ring-2 focus:ring-[#12805C]/20"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                title={showPassword ? "Hide password" : "Show password"}
+                className="absolute end-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[8px] text-[#5E7068] transition-colors hover:bg-[#E6F4EE] hover:text-[#12805C] focus:outline-none focus:ring-2 focus:ring-[#12805C]/30"
+              >
+                <span className="material-symbols-outlined text-[21px]" aria-hidden="true">
+                  {showPassword ? "visibility_off" : "visibility"}
+                </span>
+              </button>
+            </div>
+          </div>
           <Button
             type="submit"
             variant="primary"
