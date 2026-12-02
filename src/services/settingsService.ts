@@ -85,14 +85,23 @@ export const settingsService = {
     updates: Partial<StoreSettings>
   ): Promise<StoreSettings> {
     if (supabase) {
-      const { data, error } = await supabase
+      // Production store_settings is a key/value table, not a single id=1 row.
+      // Store each editable setting under its key so admin changes persist.
+      const entries = Object.entries(updates)
+        .filter(([key, value]) => key !== "id" && key !== "updated_at" && value !== undefined)
+        .map(([key, value]) => ({
+          key,
+          value: String(value ?? ""),
+          updated_at: new Date().toISOString(),
+        }));
+      if (entries.length === 0) {
+        return this.getPaymentSettings();
+      }
+      const { error } = await supabase
         .from("store_settings")
-        .update(updates as never)
-        .eq("id", 1)
-        .select()
-        .single();
+        .upsert(entries as never, { onConflict: "key" });
       if (error) throw toFriendlyError(error);
-      return data as StoreSettings;
+      return this.getPaymentSettings();
     }
     if (import.meta.env.DEV) {
       const { getDemoDb, saveDemoDb } = await import("../dev/sampleData");
