@@ -31,17 +31,19 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    Promise.all([
+    Promise.allSettled([
       settingsService.getPaymentSettings(),
       zonesService.adminListZones(),
       bannersService.adminListBanners(),
-    ])
-      .then(([st, zn, bn]) => {
-        setForm(st);
-        setZones(zn);
-        setBanners(bn);
-      })
-      .catch(() => {});
+    ]).then(([settingsResult, zonesResult, bannersResult]) => {
+      if (settingsResult.status === "fulfilled") {
+        setForm(settingsResult.value);
+      } else {
+        showToast(toFriendlyError(settingsResult.reason).message, "error");
+      }
+      if (zonesResult.status === "fulfilled") setZones(zonesResult.value);
+      if (bannersResult.status === "fulfilled") setBanners(bannersResult.value);
+    });
   }, []);
 
   const handleSaveSettings = async (e: FormEvent) => {
