@@ -223,7 +223,7 @@ export interface PublicStoreSettings {
   license_note: string | null;
 }
 
-export interface StoreSettings extends PublicStoreSettings {
+export interface StoreSettingKV {\n  key: string;\n  value: string;\n  updated_at: string;\n}\n\nexport interface StoreSettings extends PublicStoreSettings {
   id: number;
   jazzcash_number: string | null;
   easypaisa_number: string | null;
@@ -294,7 +294,7 @@ export interface Database {
       order_status_history: { Row: OrderStatusHistory };
       prescriptions: { Row: Prescription };
       prescription_files: { Row: PrescriptionFile };
-      store_settings: { Row: StoreSettings };
+      store_settings: { Row: StoreSettingKV };
       delivery_zones: { Row: DeliveryZone };
       banners: { Row: Banner };
       contact_messages: { Row: ContactMessage };
