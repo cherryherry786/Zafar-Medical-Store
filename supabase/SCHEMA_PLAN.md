@@ -75,3 +75,16 @@ Implement transactional, server-verified RPCs used by the app:
 ## Scope note
 
 This is a staged storefront/catalogue migration, not the complete pharmacy backend. Real product inventory and verified store/payment details must be entered by the store owner before taking orders. The full orders, prescriptions, Storage, and admin workflows remain to be implemented.
+
+
+## Production backend provisioning update — 2026-12-03
+
+The connected production database was provisioned directly and verified after the initial staged storefront setup:
+
+- Added the missing application tables: addresses, delivery_zones, orders, order_items, order_status_history, prescriptions, prescription_files, and contact_messages. RLS is enabled on all eight.
+- Added v_public_store_settings and v_admin_customers read models. The public settings view is limited to public store information; payment destination identifiers are not exposed.
+- Added transactional RPCs for order creation/cancellation, admin order/payment status changes, prescription review, and dashboard statistics. RPCs validate the signed-in user and/or admin role and use server-side prices and stock.
+- Created the private prescriptions bucket and public product-images/banner-images buckets with owner/admin storage policies.
+- Corrected the public store-settings read policy to expose only public settings keys.
+
+Important reconciliation note: these production DDL changes were applied with the connected database SQL tool and are not yet represented by a matching checked-in migration file or migration-history entry. Do not run future schema changes until a replayable migration is committed and the migration history is reconciled. Product catalogue is still empty; real stock, prices, expiry dates, pharmacy licence information, and verified payment destinations must be entered by the owner. Live end-to-end order and prescription tests are still outstanding.
