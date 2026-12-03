@@ -88,3 +88,12 @@ The connected production database was provisioned directly and verified after th
 - Corrected the public store-settings read policy to expose only public settings keys.
 
 Important reconciliation note: these production DDL changes were applied with the connected database SQL tool and are not yet represented by a matching checked-in migration file or migration-history entry. Do not run future schema changes until a replayable migration is committed and the migration history is reconciled. Product catalogue is still empty; real stock, prices, expiry dates, pharmacy licence information, and verified payment destinations must be entered by the owner. Live end-to-end order and prescription tests are still outstanding.
+
+
+## Live storefront check — 2026-12-03 (follow-up)
+
+- Production catalogue currently contains 1 active product: Panadol, stock 20, list price Rs 100, sale price Rs 60.
+- Production orders table currently contains 0 records. The visible WhatsApp buttons create a prefilled WhatsApp message directly from the browser; they do not call `ordersService.createOrder` and therefore do not create a database order or decrement stock. Orders received manually in WhatsApp must not be assumed to appear in the Admin Orders screen. Automatic sync requires WhatsApp Business Platform credentials/webhook configuration; manual capture requires an admin-created order workflow.
+- Production delivery_zones currently contains 0 rows. Checkout was adjusted to accept a customer-entered area until the owner configures delivery zones, and the city field no longer submits the fake default “Your city”.
+- Latest Add to Cart fix is deployed. The latest checkout area/city changes are being deployed and CI is running.
+- The WhatsApp order reported by the owner is a manually received message; no WhatsApp message contents were available to import or reconcile.
