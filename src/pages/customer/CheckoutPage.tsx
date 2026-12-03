@@ -388,19 +388,30 @@ export default function CheckoutPage() {
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Select
-                label={t("checkout.zone")}
-                value={area}
-                onChange={(e) => setArea(e.target.value)}
-                error={errors.area}
-              >
-                <option value="">Select delivery zone</option>
-                {zones.map((z) => (
-                  <option key={z.id} value={z.name}>
-                    {z.name}
-                  </option>
-                ))}
-              </Select>
+              {zones.length > 0 ? (
+                <Select
+                  label={t("checkout.zone")}
+                  value={area}
+                  onChange={(e) => setArea(e.target.value)}
+                  error={errors.area}
+                >
+                  <option value="">Select delivery zone</option>
+                  {zones.map((z) => (
+                    <option key={z.id} value={z.name}>
+                      {z.name}
+                    </option>
+                  ))}
+                </Select>
+              ) : (
+                <Input
+                  label={t("checkout.zone")}
+                  placeholder="Enter your area / neighbourhood"
+                  value={area}
+                  onChange={(e) => setArea(e.target.value)}
+                  error={errors.area}
+                  required
+                />
+              )}
               <Input
                 label={t("checkout.city")}
                 value={city}
