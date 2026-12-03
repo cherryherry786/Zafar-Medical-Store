@@ -45,7 +45,7 @@ export default function CheckoutPage() {
   const [phone, setPhone] = useState(profile?.phone || "");
   const [addressLine, setAddressLine] = useState("");
   const [area, setArea] = useState("");
-  const [city, setCity] = useState("Your city");
+  const [city, setCity] = useState("");
   const [deliveryNotes, setDeliveryNotes] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("cod");
   const [rxFiles, setRxFiles] = useState<File[]>([]);
@@ -71,7 +71,7 @@ export default function CheckoutPage() {
           setCustomerName(def.full_name);
           setPhone(def.phone);
           setAddressLine(def.address_line);
-          setCity(def.city || "Your city");
+          setCity(def.city || "");
           if (def.area) setArea(def.area);
         } else if (profile) {
           setCustomerName(profile.full_name);
@@ -349,7 +349,7 @@ export default function CheckoutPage() {
                       setCustomerName(addr.full_name);
                       setPhone(addr.phone);
                       setAddressLine(addr.address_line);
-                      setCity(addr.city || "Your city");
+                      setCity(addr.city || "");
                       if (addr.area) setArea(addr.area);
                     }}
                     className="rounded-full border border-[#D8E5DE] bg-[#F6F9F7] px-3 py-1.5 text-xs font-medium text-[#14261F] hover:border-[#12805C] hover:bg-[#E6F4EE]"
@@ -414,6 +414,7 @@ export default function CheckoutPage() {
               )}
               <Input
                 label={t("checkout.city")}
+                placeholder="Enter your city"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 error={errors.city}
