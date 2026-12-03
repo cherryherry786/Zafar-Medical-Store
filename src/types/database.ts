@@ -223,7 +223,7 @@ export interface PublicStoreSettings {
   license_note: string | null;
 }
 
-export interface StoreSettingKV {\n  key: string;\n  value: string;\n  updated_at: string;\n}\n\nexport interface StoreSettingKV {
+export interface StoreSettingKV {
   key: string;
   value: string;
   updated_at: string;
