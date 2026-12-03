@@ -148,37 +148,43 @@ export function CartProvider({ children }: { children: ReactNode }) {
         showToast(`${product.name} is currently out of stock.`, "error");
         return false;
       }
-      setProductsMap((prev) => ({ ...prev, [product.id]: product }));
-      let added = false;
-      setEntries((prev) => {
-        const existing = prev.find((e) => e.productId === product.id);
-        const currentQty = existing ? existing.quantity : 0;
-        const cap = Math.min(product.stock_qty, product.max_qty_per_order);
-        if (currentQty >= cap) {
-          showToast(`Maximum quantity (${cap}) reached for ${product.name}.`, "info");
-          return prev;
-        }
-        const nextQty = clampQuantity(
-          currentQty + quantity,
-          product.stock_qty,
-          product.max_qty_per_order
-        );
-        added = true;
-        if (existing) {
-          return prev.map((e) =>
-            e.productId === product.id ? { ...e, quantity: nextQty } : e
-          );
-        }
-        return [...prev, { productId: product.id, quantity: nextQty }];
-      });
-      if (added) {
-        showToast(`Added ${product.name} to cart.`, "success");
-      }
-      return added;
-    },
-    [showToast]
-  );
 
+      const requestedQuantity = Math.max(1, Math.floor(quantity));
+      const existing = entries.find((entry) => entry.productId === product.id);
+      const currentQty = existing?.quantity ?? 0;
+      const cap = Math.min(product.stock_qty, product.max_qty_per_order);
+
+      if (currentQty >= cap) {
+        showToast(`Maximum quantity (${cap}) reached for ${product.name}.`, "info");
+        return false;
+      }
+
+      const nextQty = clampQuantity(
+        currentQty + requestedQuantity,
+        product.stock_qty,
+        product.max_qty_per_order
+      );
+      if (nextQty <= currentQty) {
+        showToast(`Maximum quantity (${cap}) reached for ${product.name}.`, "info");
+        return false;
+      }
+
+      // Hydrate immediately so the cart displays the item without waiting for a fetch.
+      setProductsMap((prev) => ({ ...prev, [product.id]: product }));
+      setEntries(
+        existing
+          ? entries.map((entry) =>
+              entry.productId === product.id
+                ? { ...entry, quantity: nextQty }
+                : entry
+            )
+          : [...entries, { productId: product.id, quantity: nextQty }]
+      );
+      showToast(`Added ${product.name} to cart.`, "success");
+      return true;
+    },
+    [entries, showToast]
+  );
   const updateQuantity = useCallback(
     (productId: string, quantity: number) => {
       const p = productsMap[productId];
