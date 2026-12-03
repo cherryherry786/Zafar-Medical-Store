@@ -223,7 +223,7 @@ export interface PublicStoreSettings {
   license_note: string | null;
 }
 
-export interface StoreSettingKV {\n  key: string;\n  value: string;\n  updated_at: string;\n}\n\nexport interface StoreSettings extends PublicStoreSettings {
+export interface StoreSettingKV {\n  key: string;\n  value: string;\n  updated_at: string;\n}\n\nexport interface StoreSettingKV {\n  key: string;\n  value: string;\n  updated_at: string;\n}\n\nexport interface StoreSettings extends PublicStoreSettings {
   id: number;
   jazzcash_number: string | null;
   easypaisa_number: string | null;
