@@ -34,8 +34,9 @@ export const settingsService = {
         .select("key, value");
       if (error) throw toFriendlyError(error);
 
+      const rows = (data || []) as unknown as { key: string; value: string }[];
       const values = Object.fromEntries(
-        (data || []).map((item) => [item.key, item.value])
+        rows.map((item) => [item.key, item.value])
       ) as Record<string, string>;
 
       const asNumber = (key: string, fallback: number) =>
