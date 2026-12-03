@@ -19,9 +19,9 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   bank_transfer_enabled: false,
   jazzcash_number: "03273992442 (Zafar Medical Store)",
   easypaisa_number: "",
-  bank_name: "Meezan Bank",
-  bank_account_title: "Zafar Medical Store",
-  bank_iban: "PK00MEZN0000000000000000",
+  bank_name: "",
+  bank_account_title: "",
+  bank_iban: "",
   license_note: "Licensed pharmacy (licence number to be added)",
   updated_at: "2026-01-01T00:00:00.000Z",
 };
